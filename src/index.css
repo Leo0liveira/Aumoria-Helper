@@ -1,0 +1,88 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;800;900&family=Crimson+Text:ital,wght@0,400;0,600;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+}
+
+@layer components {
+  /* Fundo com gradiente + vinheta + noise leve (sem imagem) */
+  .app-bg {
+    background:
+      radial-gradient(1000px 700px at 30% 20%, rgba(0,0,0,0.08), transparent 60%),
+      radial-gradient(800px 600px at 80% 75%, rgba(0,0,0,0.06), transparent 55%),
+      linear-gradient(180deg, #f6f1e6, #efe4cf);
+  }
+
+  /* "Papel" mais interessante */
+  .paper {
+    position: relative;
+    border: 1px solid rgba(55,35,20,.35);
+    background: #faf6ed;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+  }
+
+  /* Borda interna (ficha clássica) */
+  .paper::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 1px solid rgba(60, 40, 20, 0.18);
+    pointer-events: none;
+  }
+
+  /* Linha ornamental mínima */
+  .ornament-line {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(50, 35, 20, 0.45),
+      transparent
+    );
+  }
+
+  /* Inputs "tinta" */
+  .input-ink {
+    border: 1px solid rgba(50, 35, 20, 0.28);
+    background: rgba(255,255,255,0.35);
+    padding: 8px 10px;
+    outline: none;
+    color: #1f170f;
+  }
+
+  .input-ink:focus {
+    box-shadow: 0 0 0 3px rgba(169,129,63,0.18);
+    border-color: rgba(80,55,30,0.45);
+  }
+
+  /* Títulos */
+  .sheet-title {
+    font-family: 'Cinzel', serif;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* Cartinhas de magia */
+  .spell-card {
+    border: 1px solid rgba(55,35,20,.25);
+    background: rgba(255,255,255,.28);
+    padding: 12px;
+    text-align: left;
+  }
+
+  .spell-card:hover {
+    background: rgba(255,255,255,.38);
+  }
+
+  .font-crimson {
+    font-family: 'Crimson Text', serif;
+  }
+}
